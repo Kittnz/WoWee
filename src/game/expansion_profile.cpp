@@ -113,13 +113,14 @@ size_t ExpansionRegistry::initialize(const std::string& dataRoot) {
     }
 
     // Sort by build number (ascending: classic < tbc < wotlk < cata)
-    std::sort(profiles_.begin(), profiles_.end(),
-              [](const ExpansionProfile& a, const ExpansionProfile& b) { return a.build < b.build; });
+    std::sort(profiles_.begin(), profiles_.end(), [](const ExpansionProfile& a, const ExpansionProfile& b) 
+    {
+        return a.build < b.build; 
+    });
 
     // Default to WotLK if available, otherwise the last (highest build)
     if (!profiles_.empty()) {
-        auto it = std::find_if(profiles_.begin(), profiles_.end(),
-                               [](const ExpansionProfile& p) { return p.id == "wotlk"; });
+        auto it = std::find_if(profiles_.begin(), profiles_.end(), [](const ExpansionProfile& p) { return p.id == "wotlk"; });
         activeId_ = (it != profiles_.end()) ? it->id : profiles_.back().id;
     }
 
